@@ -4,7 +4,7 @@
 //  Bump CACHE_VERSION when deploying breaking changes
 // ─────────────────────────────────────────────
 
-const CACHE_VERSION = 'formporn-v3';
+const CACHE_VERSION = 'formporn-v4';
 const STATIC_ASSETS = [
   '/manifest.json'
 ];

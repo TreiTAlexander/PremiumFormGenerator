@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Form Porn — Coming This Christmas</title>
+<meta name="description" content="Form Porn relaunches December 25. Premium document templates, reimagined.">
+<meta name="robots" content="noindex,follow">
+
+<!-- Social-share metadata — og-preview.jpg is allow-listed in middleware.js
+     so crawlers (Facebook/Twitter/Discord/iMessage) can fetch it even while
+     the rest of the site is gated. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Form Porn — Coming This Christmas">
+<meta property="og:description" content="A new universe of customizable forms. Official launch December 25.">
+<meta property="og:url" content="https://www.formporn.app/">
+<meta property="og:image" content="https://www.formporn.app/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Form Porn — Coming This Christmas">
+<meta name="twitter:description" content="A new universe of customizable forms. Official launch December 25.">
+<meta name="twitter:image" content="https://www.formporn.app/og-preview.jpg">
+<!--
+  DRAFT v2 — rebuilt per your "4D / Planet FP" direction. Not deployed.
+  Asset provenance, so you can verify before this goes anywhere:
+    - forma-isolated.webp, star-isolated.webp, fp-wordmark.webp,
+      wink-eye-patch.webp all came from the "Planet FP Command Center"
+      artifact you had open (its published assets/ files) — the same
+      1536x1024 isolated renders its own hero section was built from.
+      Nothing was regenerated or redrawn.
+    - That real star asset renders in electric blue, not gold. I didn't
+      recolor it. The gold in this draft is the new orbital rings behind
+      her, which are plain CSS/SVG, not a dye on the approved art.
+    - Wink: wink-eye-patch.webp exists (tiny closed-eye overlay) but per
+      your note it's deferred to after launch, so it's included as a file
+      but not wired up yet.
+    - Commercial panel: still a placeholder, not forma-trailer.mp4 — that
+      IP flag from the last pass stands.
+    - Bottom showcase: reuses the 5 real card-preview-*.jpg files already
+      live in the repo (same images, already watermarked), not new assets.
+-->
+<style>
+  :root{
+    --void:#000;
+    --gold:#ffd84d; --gold-soft:#ffe9a8; --gold-dim:#b8872a;
+    --ink:#f3f6ff; --ink-dim:#9fb0cf; --ink-faint:#5f6f8c;
+    --cyan:#5fd0ff;
+    --font-display:'Georgia','Times New Roman',serif;
+    --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    --font-mono:'Courier New',monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#000;color:var(--ink);font-family:var(--font-body);overflow-x:hidden;}
+  body{position:relative;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* ================= SPACE ENVIRONMENT ================= */
+  #starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;background:#000;}
+  .dust{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 15%, rgba(80,140,255,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 85% 20%, rgba(255,216,77,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse 55% 50% at 50% 95%, rgba(80,140,255,0.08) 0%, transparent 60%);
+  }
+  .shooting-star{
+    position:fixed; z-index:0; pointer-events:none; width:2px; height:2px; border-radius:50%;
+    background:#fff; box-shadow:0 0 6px 1px rgba(255,255,255,0.8);
+    opacity:0;
+  }
+  .shooting-star::before{
+    content:''; position:absolute; top:50%; right:0; width:120px; height:1px; transform:translateY(-50%);
+    background:linear-gradient(90deg, rgba(255,255,255,0.9), transparent);
+  }
+  .shooting-star--1{top:12%; left:8%; animation:shoot1 9s linear infinite; animation-delay:1s;}
+  .shooting-star--2{top:28%; left:60%; animation:shoot2 13s linear infinite; animation-delay:5s;}
+  .shooting-star--3{top:65%; left:20%; animation:shoot1 11s linear infinite; animation-delay:8.5s;}
+  @keyframes shoot1{0%{opacity:0;transform:translate(0,0) rotate(-22deg);}2%{opacity:1;}6%{opacity:0;transform:translate(260px,110px) rotate(-22deg);}100%{opacity:0;}}
+  @keyframes shoot2{0%{opacity:0;transform:translate(0,0) rotate(-16deg);}2%{opacity:1;}6%{opacity:0;transform:translate(220px,64px) rotate(-16deg);}100%{opacity:0;}}
+
+  .orbit-ring{position:fixed;z-index:0;pointer-events:none;}
+  .orbit-ring svg{width:100%;height:100%;display:block;}
+  .orbit-ring--a{width:1100px;height:1100px;top:-480px;right:-420px;animation:ringSpin 90s linear infinite;}
+  .orbit-ring--b{width:760px;height:760px;bottom:-380px;left:-320px;animation:ringSpin 120s linear infinite reverse;}
+  @keyframes ringSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+  /* ================= LAYOUT ================= */
+  .wrap{position:relative;z-index:1;max-width:1560px;margin:0 auto;padding:26px 28px 0;}
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .eyebrow{
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-faint);display:inline-flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);}
+
+  .stage{
+    display:grid; grid-template-columns:1.05fr 1.2fr 1fr; gap:10px; align-items:center;
+    min-height:76vh; padding:10px 0 20px;
+  }
+
+  /* ---------- LEFT: Forma on her star ---------- */
+  .forma-col{display:flex;justify-content:center;align-items:center;overflow:visible;}
+  .hero-stage{position:relative;width:min(185%,820px);aspect-ratio:1536/1024;}
+  .hero-stage > *{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+  .hero-ambient{
+    background:radial-gradient(ellipse 55% 50% at 50% 55%, rgba(95,208,255,0.22), transparent 70%);
+    filter:blur(10px); animation:ambientPulse 6s ease-in-out infinite;
+  }
+  @keyframes ambientPulse{0%,100%{opacity:.7;}50%{opacity:1;}}
+  /* star + forma + wink move as ONE rigid group so she never drifts off her star */
+  .hero-group{animation:formaFloat 7s ease-in-out infinite;}
+  .hero-group > *{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+  @keyframes formaFloat{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-9px) rotate(-0.5deg);}}
+  .hero-star{z-index:2; filter:drop-shadow(0 0 30px rgba(95,208,255,0.5)); animation:starFlicker 4.5s ease-in-out infinite;}
+  @keyframes starFlicker{0%,100%{filter:drop-shadow(0 0 30px rgba(95,208,255,0.5)) brightness(1);}50%{filter:drop-shadow(0 0 42px rgba(140,225,255,0.65)) brightness(1.06);}}
+  .hero-forma{z-index:3; filter:drop-shadow(0 16px 26px rgba(0,0,0,0.6));}
+  /* wink overlay — measured against forma-isolated.webp's own 1536x1024 canvas,
+     centered on her right eye (viewer's right). Nudge left/top a point or two
+     if it doesn't sit exactly on the lens once you see it live. */
+  .hero-wink{
+    z-index:4; left:48.3%; top:8.2%; width:auto; height:auto;
+    position:absolute; transform:translate(-50%,-50%) scale(1.15);
+    width:5.2%; aspect-ratio:87/60; opacity:0; pointer-events:none;
+  }
+  .hero-wink.is-winking{opacity:1; transition:opacity .09s ease;}
+  .hero-wink:not(.is-winking){transition:opacity .14s ease;}
+  @media (prefers-reduced-motion:reduce){.hero-group,.hero-star,.hero-ambient{animation:none;}}
+
+  /* ---------- CENTER: wordmark + countdown ---------- */
+  .center-col{display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;z-index:2;}
+  .wordmark{width:min(100%,420px);filter:drop-shadow(0 0 26px rgba(255,216,77,0.22)) drop-shadow(0 0 60px rgba(95,208,255,0.12));}
+  .tagline{
+    margin-top:-10px; font-family:var(--font-mono); font-size:11.5px; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--cyan); text-shadow:0 0 16px rgba(95,208,255,0.35);
+  }
+  .coming-line{
+    font-family:var(--font-display); font-weight:700; font-style:italic;
+    font-size:clamp(22px,3.1vw,34px); letter-spacing:.03em;
+    background:linear-gradient(100deg,var(--gold-soft),var(--gold) 45%,var(--gold-soft));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    text-shadow:0 0 30px rgba(255,216,77,0.25);
+    position:relative;
+  }
+  .countdown{display:flex;align-items:baseline;justify-content:center;gap:clamp(10px,2vw,26px);flex-wrap:wrap;}
+  .countdown > span{display:inline-flex;flex-direction:column;align-items:center;}
+  .countdown .num{
+    font-family:var(--font-display); font-weight:700; font-size:clamp(44px,7vw,84px); line-height:1;
+    background:linear-gradient(180deg,#fff6d8,var(--gold) 55%,var(--gold-dim));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    text-shadow:0 0 36px rgba(255,216,77,0.35); display:block;
+  }
+  .countdown .lbl{
+    margin-top:2px; font-family:var(--font-mono); font-size:10px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--ink-faint);
+  }
+  .countdown .sep{font-size:clamp(28px,4vw,48px);color:rgba(255,216,77,0.35);transform:translateY(-8px);}
+  .target-line{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--ink-faint);}
+
+  .launch-banner{display:none;flex-direction:column;align-items:center;gap:16px;}
+  .launch-banner.is-active{display:flex;}
+  .launch-banner h2{
+    font-family:var(--font-display);font-style:italic;font-weight:700;font-size:clamp(26px,3.6vw,40px);
+    margin:0;background:linear-gradient(100deg,var(--gold-soft),var(--gold));-webkit-background-clip:text;
+    background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 30px rgba(255,216,77,0.3);
+  }
+  .launch-banner p{font-size:13px;color:var(--ink-dim);max-width:360px;margin:0;}
+  .enter-btn{
+    display:inline-flex;align-items:center;gap:8px;padding:13px 30px;border-radius:999px;
+    background:linear-gradient(135deg,var(--gold-dim),var(--gold));color:#1a1200;font-weight:700;
+    font-size:13px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;
+    box-shadow:0 0 28px rgba(255,216,77,0.45);
+  }
+
+  /* ---------- RIGHT: floating cinematic commercial ---------- */
+  .video-col{display:flex;justify-content:center;align-items:center;perspective:1400px;}
+  .floating-screen{
+    position:relative;width:min(100%,440px);aspect-ratio:16/10;
+    transform:rotateY(-10deg) rotateX(3deg);
+    transition:transform .5s ease;
+  }
+  .floating-screen:hover{transform:rotateY(-4deg) rotateX(1deg);}
+  .screen-glow{
+    position:absolute;inset:-14% -10%;z-index:-1;
+    background:radial-gradient(ellipse 65% 60% at 50% 45%, rgba(95,208,255,0.3), transparent 72%);
+    filter:blur(12px);
+  }
+  .screen-face{
+    position:absolute;inset:0;border-radius:10px;overflow:hidden;
+    background:linear-gradient(165deg, rgba(10,16,30,0.9), rgba(0,0,0,0.96));
+    border:1px solid rgba(255,216,77,0.25);
+    box-shadow:0 30px 60px rgba(0,0,0,0.65), inset 0 0 40px rgba(95,208,255,0.08);
+  }
+  .screen-face::before{
+    content:''; position:absolute; left:0; right:0; height:40%; top:-50%;
+    background:linear-gradient(180deg, transparent, rgba(255,255,255,0.08), transparent);
+    animation:screenScan 6s ease-in-out infinite;
+  }
+  @keyframes screenScan{0%{top:-50%;}60%,100%{top:120%;}}
+  .screen-content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;}
+  .play-dot{
+    width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,216,77,0.55);
+    display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px;
+    box-shadow:0 0 22px rgba(255,216,77,0.25);
+  }
+  .screen-title{font-family:var(--font-display);font-style:italic;font-size:15px;color:var(--ink);}
+  .screen-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);}
+  .screen-stand{
+    position:absolute; left:50%; bottom:-22px; width:40%; height:22px; transform:translateX(-50%);
+    background:radial-gradient(ellipse 70% 100% at 50% 0%, rgba(255,216,77,0.25), transparent 75%);
+    filter:blur(4px);
+  }
+
+  /* ---------- bottom: floating marquee showcase ---------- */
+  .showcase{position:relative;z-index:1;padding:30px 0 50px;}
+  .showcase-head{max-width:1560px;margin:0 auto 20px;padding:0 28px;text-align:center;}
+  .showcase-head h3{
+    font-family:var(--font-display);font-style:italic;font-weight:700;font-size:19px;margin:0 0 4px;
+    color:var(--gold-soft);
+  }
+  .showcase-head span{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:var(--ink-faint);text-transform:uppercase;}
+  .marquee{overflow:hidden;width:100%;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+  .marquee-track{display:flex;gap:30px;width:max-content;animation:marqueeScroll 34s linear infinite;}
+  .marquee:hover .marquee-track{animation-play-state:paused;}
+  @keyframes marqueeScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .spec{
+    position:relative;flex:0 0 auto;width:190px;border-radius:8px;overflow:hidden;
+    box-shadow:0 18px 34px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,216,77,0.18);
+    transform:rotate(var(--tilt,0deg));
+  }
+  .spec:nth-child(4n+1){--tilt:-2deg;}
+  .spec:nth-child(4n+2){--tilt:1.5deg;}
+  .spec:nth-child(4n+3){--tilt:-1deg;}
+  .spec:nth-child(4n+4){--tilt:2deg;}
+  .spec img{width:100%;height:150px;object-fit:cover;object-position:top center;}
+  .spec .badge{
+    position:absolute;top:7px;right:7px;background:rgba(180,30,30,0.88);color:#fff;
+    font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    padding:3px 7px;border-radius:4px;
+  }
+  @media (prefers-reduced-motion:reduce){.marquee-track{animation:none;}}
+
+  /* ---------- footer ---------- */
+  .site-footer{position:relative;z-index:1;text-align:center;padding:10px 24px 30px;}
+  .social-row{display:flex;justify-content:center;gap:16px;margin-bottom:16px;flex-wrap:wrap;}
+  .social-row a{
+    display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+    color:var(--ink);background:rgba(255,216,77,0.06);border:1.5px solid rgba(255,216,77,0.3);
+    text-decoration:none;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease;
+  }
+  .social-row a svg{width:20px;height:20px;}
+  .social-row a:hover,.social-row a:focus-visible{
+    color:var(--gold); border-color:var(--gold); box-shadow:0 0 18px rgba(255,216,77,0.4); transform:translateY(-2px);
+  }
+  .footer-meta{font-size:11px;color:var(--ink-faint);}
+
+  @media (max-width:980px){
+    .stage{grid-template-columns:1fr;min-height:0;gap:18px;}
+    .forma-col{order:1;}
+    .center-col{order:0;gap:18px;}
+    .video-col{order:2;margin-top:10px;}
+    .hero-stage{width:min(118%,490px);}
+    .floating-screen{width:min(72%,300px);}
+  }
+  @media (max-width:980px){
+    .site-footer{padding-bottom:22px;}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="dust" aria-hidden="true"></div>
+<div class="shooting-star shooting-star--1" aria-hidden="true"></div>
+<div class="shooting-star shooting-star--2" aria-hidden="true"></div>
+<div class="shooting-star shooting-star--3" aria-hidden="true"></div>
+
+<div class="orbit-ring orbit-ring--a" aria-hidden="true">
+  <svg viewBox="0 0 400 400"><ellipse cx="200" cy="200" rx="190" ry="60" fill="none" stroke="rgba(255,216,77,0.28)" stroke-width="1.5"/><ellipse cx="200" cy="200" rx="160" ry="48" fill="none" stroke="rgba(255,216,77,0.14)" stroke-width="1"/></svg>
+</div>
+<div class="orbit-ring orbit-ring--b" aria-hidden="true">
+  <svg viewBox="0 0 400 400"><ellipse cx="200" cy="200" rx="185" ry="55" fill="none" stroke="rgba(255,216,77,0.2)" stroke-width="1.5"/></svg>
+</div>
+
+<div class="wrap">
+  <div class="top-row">
+    <span class="eyebrow">Form Porn &middot; Pre-Launch</span>
+    <span class="eyebrow">formporn.app</span>
+  </div>
+
+  <div class="stage">
+
+    <div class="forma-col">
+      <div class="hero-stage">
+        <div class="hero-ambient"></div>
+        <div class="hero-group">
+          <img class="hero-star" src="/star-isolated.webp" alt="">
+          <img class="hero-forma" src="/forma-isolated.webp" alt="Forma Papeston">
+          <img class="hero-wink" id="heroWink" src="/wink-eye-patch.webp" alt="">
+        </div>
+      </div>
+    </div>
+
+    <div class="center-col">
+      <img class="wordmark" src="/fp-wordmark.webp" alt="Form Porn">
+      <p class="tagline">A New Universe of Customizable Forms</p>
+
+      <div id="countdownBlock">
+        <p class="coming-line">Coming This Christmas</p>
+        <div class="countdown" id="countdown" aria-live="polite">
+          <span><span class="num" id="cd-days">--</span><span class="lbl">Days</span></span>
+          <span class="sep">:</span>
+          <span><span class="num" id="cd-hours">--</span><span class="lbl">Hrs</span></span>
+          <span class="sep">:</span>
+          <span><span class="num" id="cd-mins">--</span><span class="lbl">Min</span></span>
+          <span class="sep">:</span>
+          <span><span class="num" id="cd-secs">--</span><span class="lbl">Sec</span></span>
+        </div>
+        <p class="target-line">December 25, 2026 &middot; 12:00 AM Pacific</p>
+      </div>
+
+      <div class="launch-banner" id="launchBanner">
+        <h2>Form Porn Has Launched</h2>
+        <p>The full site is live. Templates, customization and downloads are ready.</p>
+        <a class="enter-btn" href="/">Enter Form Porn</a>
+      </div>
+    </div>
+
+    <div class="video-col">
+      <div class="floating-screen">
+        <div class="screen-glow"></div>
+        <div class="screen-face">
+          <!--
+            Real commercial not wired up yet. Once a clean asset exists:
+            <video poster="/commercial-poster.jpg" muted autoplay loop
+                   playsinline controls style="width:100%;height:100%;object-fit:cover;">
+              <source src="/commercial.mp4" type="video/mp4">
+            </video>
+          -->
+          <div class="screen-content">
+            <div class="play-dot">&#9658;</div>
+            <div class="screen-title">The Official Commercial</div>
+            <div class="screen-label">Official Trailer Coming Soon</div>
+          </div>
+        </div>
+        <div class="screen-stand"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="showcase">
+  <div class="showcase-head">
+    <h3>A Few of Our Strongest Forms</h3>
+    <span>Specimens &middot; fictional sample data &middot; not for actual use</span>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="spec"><span class="badge">Specimen</span><img src="/card-preview-resume-executive.jpg" alt="Executive resume template specimen"></div>
+      <div class="spec"><span class="badge">Specimen</span><img src="/card-preview-invoice-editor.jpg" alt="Invoice template specimen"></div>
+      <div class="spec"><span class="badge">Specimen</span><img src="/card-preview-paystub-editor.jpg" alt="Paystub template specimen"></div>
+      <div class="spec"><span class="badge">Specimen</span><img src="/card-preview-temporary-placard.jpg" alt="Placard template specimen"></div>
+      <div class="spec"><span class="badge">Specimen</span><img src="/card-preview-social-security-specimen.jpg" alt="Specimen card template"></div>
+      <div class="spec"><span class="badge">Specimen</span><img src="/card-preview-make-it-mine.jpg" alt="Make It Mine custom template"></div>
+      <!-- duplicated once for a seamless marquee loop -->
+      <div class="spec" aria-hidden="true"><span class="badge">Specimen</span><img src="/card-preview-resume-executive.jpg" alt=""></div>
+      <div class="spec" aria-hidden="true"><span class="badge">Specimen</span><img src="/card-preview-invoice-editor.jpg" alt=""></div>
+      <div class="spec" aria-hidden="true"><span class="badge">Specimen</span><img src="/card-preview-paystub-editor.jpg" alt=""></div>
+      <div class="spec" aria-hidden="true"><span class="badge">Specimen</span><img src="/card-preview-temporary-placard.jpg" alt=""></div>
+      <div class="spec" aria-hidden="true"><span class="badge">Specimen</span><img src="/card-preview-social-security-specimen.jpg" alt=""></div>
+      <div class="spec" aria-hidden="true"><span class="badge">Specimen</span><img src="/card-preview-make-it-mine.jpg" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<div class="site-footer">
+  <div class="social-row">
+    <a href="https://www.instagram.com/formaplanetcalledforma/" aria-label="Instagram" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="https://www.tiktok.com/@formporn" aria-label="TikTok" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 2h2.9c.3 1.9 1.6 3.5 3.6 4v3c-1.4 0-2.7-.4-3.9-1.1v6.6c0 3.6-2.9 6.5-6.5 6.5S4.1 17.1 4.1 13.5 7 7 10.6 7c.4 0 .8 0 1.2.1v3.1c-.4-.1-.8-.2-1.2-.2-1.9 0-3.4 1.5-3.4 3.4s1.5 3.4 3.4 3.4 3.5-1.4 3.5-3.3V2z"/></svg>
+    </a>
+    <a href="https://x.com/FormPorn" aria-label="X (Twitter)" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l7.5 9.1L3.2 21h2.4l6-6.9 4.8 6.9H21l-7.8-9.6L20.5 3h-2.4l-5.6 6.4L7.6 3H3z"/></svg>
+    </a>
+    <a href="https://www.facebook.com/FromAPlanetCalledFP" aria-label="Facebook" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14C17.17 2.1 15.86 2 14.46 2 11.54 2 9.5 3.79 9.5 7.14V9.5H6.5v4H9.5V22h4.5V13.5z"/></svg>
+    </a>
+  </div>
+  <div class="footer-meta">&copy; 2026 Form Porn LLC &middot; All rights reserved</div>
+</div>
+
+<script>
+(function(){
+  // ---- starfield ----
+  var canvas = document.getElementById('starfield');
+  var ctx = canvas.getContext('2d');
+  var stars = [];
+  function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  function makeStars(){
+    stars = [];
+    var count = Math.min(240, Math.floor((canvas.width*canvas.height)/7000));
+    for (var i=0;i<count;i++){
+      stars.push({
+        x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+        r: Math.random()*1.4 + 0.2, a: Math.random()*0.6 + 0.3,
+        s: Math.random()*0.015 + 0.004, dir: Math.random() > 0.5 ? 1 : -1
+      });
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for (var i=0;i<stars.length;i++){
+      var st = stars[i];
+      st.a += st.s * st.dir;
+      if (st.a > 0.9 || st.a < 0.15) st.dir *= -1;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(235,240,255,' + st.a + ')';
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  resize(); makeStars();
+  window.addEventListener('resize', function(){ resize(); makeStars(); });
+  if (!reduceMotion) requestAnimationFrame(draw); else draw();
+
+  // ---- countdown ----
+  var target = new Date('2026-12-25T00:00:00-08:00').getTime();
+  var dEl = document.getElementById('cd-days');
+  var hEl = document.getElementById('cd-hours');
+  var mEl = document.getElementById('cd-mins');
+  var sEl = document.getElementById('cd-secs');
+  var block = document.getElementById('countdownBlock');
+  var banner = document.getElementById('launchBanner');
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    var diff = target - Date.now();
+    if (diff <= 0){ block.style.display = 'none'; banner.classList.add('is-active'); return; }
+    dEl.textContent = Math.floor(diff / 86400000);
+    hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+    mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
+    sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---- occasional wink ----
+  var wink = document.getElementById('heroWink');
+  function scheduleWink(){
+    var delay = 4500 + Math.random() * 4500; // every ~4.5-9s
+    setTimeout(function(){
+      if (wink){
+        wink.classList.add('is-winking');
+        setTimeout(function(){ wink.classList.remove('is-winking'); }, 160);
+      }
+      scheduleWink();
+    }, delay);
+  }
+  if (!reduceMotion) scheduleWink();
+})();
+</script>
+
+</body>
+</html>
