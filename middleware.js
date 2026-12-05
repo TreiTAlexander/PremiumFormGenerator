@@ -49,6 +49,14 @@ var ALLOW = [
   '/og-preview.jpg',       // social-share preview image — fetched by
                              // Facebook/Twitter/Discord/etc crawlers, must
                              // stay reachable even while the gate is on
+  '/commercial.mp4',       // the real commercial — every visitor's <video>
+                             // tag requests this directly (it is NOT proxied
+                             // through the countdown.html fetch below), so
+                             // without its own allow-list entry playback
+                             // silently breaks for anyone without a dev
+                             // session: they'd get gated HTML bytes back
+                             // instead of video bytes
+  '/commercial-poster.jpg',
   '/card-preview-resume-executive.jpg',
   '/card-preview-invoice-editor.jpg',
   '/card-preview-paystub-editor.jpg',
